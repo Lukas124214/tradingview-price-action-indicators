@@ -3,27 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TradingView Price Action Indicators</title>
-<link rel="stylesheet" href="style.css">
+<title>Home - TradingView Indicators</title>
+<style>
+  :root { --bg:#ffffff; --panel:#f6f8fa; --text:#1f2328; --muted:#59636e; --line:#d1d9e0; --accent:#0969da; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0d1117; --panel:#151b23; --text:#e6edf3; --muted:#9198a1; --line:#3d444d; --accent:#4493f8; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui, -apple-system, sans-serif; }
+  main { max-width:1000px; margin:0 auto; padding:24px 16px; }
+  h1 { font-size:1.5rem; margin:0 0 16px; }
+  h2 { font-size:1rem; margin:0; }
+  a { color:var(--accent); }
+  summary { display:inline-block; list-style:none; cursor:pointer; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:8px 16px; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:" ▸"; }
+  details[open] summary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  details[open] summary::after { content:" ▾"; }
+  .bar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:24px 0 8px; }
+  button { font:inherit; font-size:.875rem; color:inherit; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:4px 12px; cursor:pointer; }
+  pre { margin:0; padding:16px; background:var(--panel); border:1px solid var(--line); border-radius:8px; overflow:auto; max-height:60vh; font:13px/1.45 ui-monospace, Menlo, monospace; tab-size:4; }
+  footer { margin-top:24px; color:var(--muted); font-size:.875rem; }
+</style>
 </head>
 <body>
 <main>
-  <nav aria-label="Pages">
-    <a href="./" aria-current="page">Home</a>
-    <a href="indicators.html">Indicators</a>
-  </nav>
+  <h1>Home</h1>
 
-  <h1>TradingView Price Action Indicators</h1>
-  <p>Three free Pine Script v5 indicators for reading price action. Open the <a href="indicators.html">Indicators</a> tab to copy the code.</p>
+  <details>
+    <summary>TradingView Indicators</summary>
 
-  <div class="card"><h2>Price Action Toolkit</h2><p>Market structure, support and resistance, candle patterns, fair value gaps and signals with stop and targets.</p></div>
-  <div class="card"><h2>Easy Trend Signals</h2><p>Beginner-friendly BUY/SELL when trend line, 200 EMA and RSI agree.</p></div>
-  <div class="card"><h2>Swing Patterns</h2><p>Double tops and bottoms, head and shoulders, and triangles with breakout targets.</p></div>
+    <section data-file="price_action_toolkit.pine">
+      <div class="bar"><h2>Price Action Toolkit</h2><button type="button" disabled>Copy code</button></div>
+      <pre><code>Loading…</code></pre>
+    </section>
+
+    <section data-file="easy_trend_signals.pine">
+      <div class="bar"><h2>Easy Trend Signals</h2><button type="button" disabled>Copy code</button></div>
+      <pre><code>Loading…</code></pre>
+    </section>
+
+    <section data-file="swing_patterns.pine">
+      <div class="bar"><h2>Swing Patterns</h2><button type="button" disabled>Copy code</button></div>
+      <pre><code>Loading…</code></pre>
+    </section>
+  </details>
 
   <footer>
-    Educational tools, not financial advice. Test with Bar Replay or Paper Trading first.
+    Educational tools, not financial advice.
     <a href="https://github.com/Lukas124214/tradingview-price-action-indicators">View on GitHub</a>
   </footer>
 </main>
+<script>
+  const base = 'https://raw.githubusercontent.com/Lukas124214/tradingview-price-action-indicators/main/indicators/';
+
+  document.querySelectorAll('section[data-file]').forEach(async section => {
+    const code = section.querySelector('code');
+    const copy = section.querySelector('button');
+
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        copy.textContent = 'Copied';
+      } catch {
+        copy.textContent = 'Select the code and copy';
+      }
+    });
+
+    try {
+      const res = await fetch(base + section.dataset.file);
+      if (!res.ok) throw new Error(res.status);
+      code.textContent = await res.text();
+      copy.disabled = false;
+    } catch {
+      code.textContent = 'Could not load the code. Use the GitHub link below.';
+    }
+  });
+</script>
 </body>
 </html>
