@@ -4,6 +4,8 @@ Three Pine Script v5 indicators for reading price action on TradingView: a full 
 
 **Copy the code from the website:** https://lukas124214.github.io/tradingview-price-action-indicators/
 
+**US market summaries:** https://lukas124214.github.io/tradingview-price-action-indicators/summaries.html (a record of what happened each session, not advice)
+
 | Indicator | What it does | Guide |
 |---|---|---|
 | [Price Action Toolkit](indicators/price_action_toolkit.pine) | Swings, BOS/CHoCH, S/R levels, candlestick patterns, fair value gaps, and BUY/SELL signals with SL and TP1–TP3 | [Guide](docs/price_action_toolkit.md) |
