@@ -29,6 +29,7 @@ The panel shows one bullish and one bearish setup with the price a close must cr
 | Wait for breakout max (bars) | 50 | How long a setup stays active. |
 | Double / Head & shoulders / Triangles | on | Turn pattern types on or off. |
 | Show zigzag / swing labels / panel | on | Display only. |
+| Panel position | Bottom right | Any of the four corners. |
 | Show breakout targets | on | Draws targets. **Also controls the breakout `alert()` messages.** |
 
 ## Known limitations

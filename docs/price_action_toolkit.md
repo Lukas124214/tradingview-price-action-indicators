@@ -10,7 +10,7 @@ Source: [price_action_toolkit.pine](../indicators/price_action_toolkit.pine)
 - **Candle patterns:** pin bar ("Pin"), engulfing ("Eng") and inside bar (orange square).
 - **Fair value gaps:** shaded boxes where the current candle does not overlap the candle two bars back.
 - **Trade signals:** BUY/SELL with entry, stop loss and TP1–TP3 lines.
-- **Stats table** (top right).
+- **Stats table** (bottom left by default).
 
 ## How to read the signals
 
@@ -35,6 +35,7 @@ Stats table: **Signals** is every signal, including one still open. **Reached TP
 | Stop loss method | Swing | Beyond the last swing (plus 0.2 × ATR), or 1.5 × ATR. Swing falls back to ATR if the swing is on the wrong side. |
 | TP1 / TP2 / TP3 (× risk) | 1 / 2 / 3 | Targets as multiples of the distance to the stop. |
 | Move stop to breakeven after TP1 | on | Moves the stop to entry once TP1 is reached. |
+| Stats table position | Bottom left | Any of the four corners. |
 
 ## Known limitations
 

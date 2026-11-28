@@ -12,7 +12,7 @@
 //   3. A pattern only counts once a candle CLOSES through the neckline.
 //      Then you get a ▲/▼ breakout label and a dotted price target
 //      (= pattern height projected from the breakout).
-//   4. Top-right panel shows what setups are being watched right now.
+//   4. The panel shows what setups are being watched right now.
 // ════════════════════════════════════════════════════════════════
 indicator("Swing Patterns", overlay=true, max_lines_count=500, max_labels_count=500)
 
@@ -28,6 +28,8 @@ showZz    = input.bool(true, "Show zigzag")
 showLbl   = input.bool(true, "Label swings (HH / HL / LH / LL)")
 showTgt   = input.bool(true, "Show breakout targets")
 showPanel = input.bool(true, "Show panel")
+panelPosOpt = input.string("Bottom right", "Panel position", options=["Top right", "Top left", "Bottom right", "Bottom left"])
+panelPos = panelPosOpt == "Top left" ? position.top_left : panelPosOpt == "Bottom right" ? position.bottom_right : panelPosOpt == "Bottom left" ? position.bottom_left : position.top_right
 
 bullCol = color.new(#00c853, 0)
 bearCol = color.new(#ff1744, 0)
@@ -282,7 +284,7 @@ if bear.active
         bear.active := false
 
 // ───────────── Panel ─────────────
-var table panel = table.new(position.top_right, 2, 3, bgcolor=color.new(color.black, 75), border_width=1, border_color=color.new(color.gray, 70))
+var table panel = table.new(panelPos, 2, 3, bgcolor=color.new(color.black, 75), border_width=1, border_color=color.new(color.gray, 70))
 if showPanel and barstate.islast
     table.cell(panel, 0, 0, "Watching", text_color=color.white, text_size=size.small)
     table.cell(panel, 1, 0, "Breakout level", text_color=color.white, text_size=size.small)

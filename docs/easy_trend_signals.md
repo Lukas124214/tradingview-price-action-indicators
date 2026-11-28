@@ -37,6 +37,7 @@ It draws the green/red trend line, the grey 200 EMA, coloured candles, trade lab
 | Require momentum | on | Requires the RSI check. |
 | Take profit 1 / 2 (× risk) | 1.5 / 3.0 | Targets as multiples of the entry-to-stop distance. |
 | Colour candles / Show info panel | on | Display only. |
+| Panel position | Top right | Any of the four corners. |
 
 ## Known limitations
 

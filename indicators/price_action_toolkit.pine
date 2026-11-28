@@ -156,6 +156,8 @@ tp2R       = input.float(2.0, "TP2 (× risk)", minval=0.1, step=0.5, group=grpTr
 tp3R       = input.float(3.0, "TP3 (× risk)", minval=0.1, step=0.5, group=grpTr)
 moveBE     = input.bool(true, "Move stop to breakeven after TP1", group=grpTr)
 showStats  = input.bool(true, "Show stats table", group=grpTr)
+panelPosOpt = input.string("Bottom left", "Stats table position", options=["Top right", "Top left", "Bottom right", "Bottom left"], group=grpTr)
+panelPos = panelPosOpt == "Top left" ? position.top_left : panelPosOpt == "Bottom right" ? position.bottom_right : panelPosOpt == "Bottom left" ? position.bottom_left : position.top_right
 
 atr = ta.atr(atrLen)
 
@@ -293,7 +295,7 @@ if newLong or newShort
     alert((newLong ? "BUY " : "SELL ") + syminfo.ticker + "\n" + info, alert.freq_once_per_bar_close)
 
 // stats table
-var table stats = table.new(position.top_right, 2, 5, bgcolor=color.new(color.black, 80), border_width=1)
+var table stats = table.new(panelPos, 2, 5, bgcolor=color.new(color.black, 80), border_width=1)
 f_pct(n) => nTrades > 0 ? str.tostring(n) + "  (" + str.tostring(100.0 * n / nTrades, "#.0") + "%)" : "-"
 if showStats and showTrades and barstate.islast
     table.cell(stats, 0, 0, "Signals",          text_color=color.white, text_size=size.small)

@@ -22,6 +22,8 @@ tp1R         = input.float(1.5, "Take profit 1 (× risk)", minval=0.1, step=0.5)
 tp2R         = input.float(3.0, "Take profit 2 (× risk)", minval=0.1, step=0.5)
 colorCandles = input.bool(true, "Colour candles by trend strength")
 showPanel    = input.bool(true, "Show info panel")
+panelPosOpt  = input.string("Top right", "Panel position", options=["Top right", "Top left", "Bottom right", "Bottom left"])
+panelPos = panelPosOpt == "Top left" ? position.top_left : panelPosOpt == "Bottom right" ? position.bottom_right : panelPosOpt == "Bottom left" ? position.bottom_left : position.top_right
 
 green = color.new(#00c853, 0)
 red   = color.new(#ff1744, 0)
@@ -126,7 +128,7 @@ if newBuy or newSell
     alert((newBuy ? "BUY " : "SELL ") + syminfo.ticker + "\n" + info, alert.freq_once_per_bar_close)
 
 // ───────────── Info panel ─────────────
-var table panel = table.new(position.top_right, 2, 6, bgcolor=color.new(color.black, 75), border_width=1, border_color=color.new(color.gray, 70))
+var table panel = table.new(panelPos, 2, 6, bgcolor=color.new(color.black, 75), border_width=1, border_color=color.new(color.gray, 70))
 
 f_row(r, name, value, col) =>
     table.cell(panel, 0, r, name,  text_color=color.white, text_size=size.small, text_halign=text.align_left)

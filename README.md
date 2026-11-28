@@ -46,6 +46,10 @@ These are **educational tools, not financial advice**. Signals, stop losses and 
 
 ## Changelog
 
+### v1.1.0
+
+- Added a panel position setting to all three indicators. Defaults differ so panels no longer overlap: Price Action Toolkit bottom left, Easy Trend Signals top right, Swing Patterns bottom right.
+
 ### v1.0.0
 
 - Initial release: Price Action Toolkit, Easy Trend Signals and Swing Patterns.
