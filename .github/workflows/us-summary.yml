@@ -1,6 +1,9 @@
 name: US market summary
 
 on:
+  schedule:
+    # 22:30 UTC, Monday to Friday: after the New York close, summer and winter
+    - cron: "30 22 * * 1-5"
   workflow_dispatch:
   push:
     branches: [main]
