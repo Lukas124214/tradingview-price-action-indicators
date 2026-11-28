@@ -4,33 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home - TradingView Indicators</title>
-<style>
-  :root { --bg:#ffffff; --panel:#f6f8fa; --text:#1f2328; --muted:#59636e; --line:#d1d9e0; --accent:#0969da; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#0d1117; --panel:#151b23; --text:#e6edf3; --muted:#9198a1; --line:#3d444d; --accent:#4493f8; }
-  }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui, -apple-system, sans-serif; }
-  main { max-width:1000px; margin:0 auto; padding:24px 16px; }
-  h1 { font-size:1.5rem; margin:0 0 16px; }
-  h2 { font-size:1rem; margin:0; }
-  a { color:var(--accent); }
-  .go { display:inline-block; background:var(--accent); color:#fff; border-radius:6px; padding:10px 18px; text-decoration:none; }
-  .bar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:24px 0 8px; }
-  button { font:inherit; font-size:.875rem; color:inherit; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:4px 12px; cursor:pointer; }
-  pre { margin:0; padding:16px; background:var(--panel); border:1px solid var(--line); border-radius:8px; overflow:auto; max-height:60vh; font:13px/1.45 ui-monospace, Menlo, monospace; tab-size:4; }
-  footer { margin-top:24px; color:var(--muted); font-size:.875rem; }
-</style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
-  <h1>Home</h1>
+  <header class="hero">
+    <div class="big" aria-hidden="true">📈</div>
+    <h1>Price Action Indicators</h1>
+    <p>Three free Pine Script v5 indicators for TradingView. Copy, paste, add to your chart.</p>
+    <a class="go" href="indicators.html">📊 TradingView Indicators →</a>
+  </header>
 
-  <a class="go" href="indicators.html">TradingView Indicators →</a>
+  <h2 class="title">✨ What you get</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="icon" aria-hidden="true">🧰</div>
+      <h3>Price Action Toolkit</h3>
+      <p>Swings, market structure, support and resistance, candle patterns, fair value gaps, and BUY/SELL signals with stop loss and targets.</p>
+    </div>
+    <div class="card">
+      <div class="icon" aria-hidden="true">🚦</div>
+      <h3>Easy Trend Signals</h3>
+      <p>Beginner friendly. BUY/SELL when the trend line, 200 EMA and RSI agree, with two take profit levels.</p>
+    </div>
+    <div class="card">
+      <div class="icon" aria-hidden="true">🔍</div>
+      <h3>Swing Patterns</h3>
+      <p>Finds double tops and bottoms, head and shoulders, and triangles, with breakout confirmation and targets.</p>
+    </div>
+  </div>
+
+  <h2 class="title">🚀 How to install</h2>
+  <div class="card">
+    <ol class="steps">
+      <li><span>Open a chart on TradingView and open the <b>Pine Editor</b>.</span></li>
+      <li><span><b>Delete everything</b> in the editor, including the template. 🧹</span></li>
+      <li><span>Copy a script from the <a href="indicators.html">indicators page</a> and paste it in. 📋</span></li>
+      <li><span>Click <b>Save</b> 💾, then <b>Add to chart</b>. ✅</span></li>
+    </ol>
+    <p class="note">💡 Skipping step 2 gives error <b>CE10243</b>. Use a new, empty script for each indicator. TradingView's free Basic plan allows 2 indicators on a chart.</p>
+  </div>
+
+  <h2 class="title">🔔 Alerts</h2>
+  <div class="card">
+    <p>Add the indicator, open <b>Create alert</b>, set <b>Condition</b> to the indicator and choose <b>Any alert() function call</b>.</p>
+  </div>
+
+  <p class="note">⚠️ <b>Educational tools, not financial advice.</b> Signals can be wrong. Practise with Bar Replay and Paper Trading first.</p>
 
   <footer>
-    Educational tools, not financial advice.
-    <a href="https://github.com/Lukas124214/tradingview-price-action-indicators">View on GitHub</a>
+    <a href="https://github.com/Lukas124214/tradingview-price-action-indicators">⭐ View on GitHub</a> · MIT License
   </footer>
 </main>
 </body>
