@@ -2,6 +2,8 @@
 
 Three Pine Script v5 indicators for reading price action on TradingView: a full price action toolkit, a simplified trend-following signal tool for beginners, and a classic chart pattern detector. All three draw directly on the price chart and can send alerts. They are indicators, not strategies: they do not place orders and have not been backtested as trading systems.
 
+**Copy the code from the website:** https://lukas124214.github.io/tradingview-price-action-indicators/
+
 | Indicator | What it does | Guide |
 |---|---|---|
 | [Price Action Toolkit](indicators/price_action_toolkit.pine) | Swings, BOS/CHoCH, S/R levels, candlestick patterns, fair value gaps, and BUY/SELL signals with SL and TP1–TP3 | [Guide](docs/price_action_toolkit.md) |

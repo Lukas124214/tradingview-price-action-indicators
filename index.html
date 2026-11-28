@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TradingView Price Action Indicators</title>
+<style>
+  :root { --bg:#ffffff; --panel:#f6f8fa; --text:#1f2328; --muted:#59636e; --line:#d1d9e0; --accent:#0969da; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0d1117; --panel:#151b23; --text:#e6edf3; --muted:#9198a1; --line:#3d444d; --accent:#4493f8; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui, -apple-system, sans-serif; }
+  main { max-width:1000px; margin:0 auto; padding:24px 16px; }
+  h1 { font-size:1.5rem; margin:0 0 4px; }
+  p { color:var(--muted); margin:0 0 16px; }
+  a { color:var(--accent); }
+  button { font:inherit; color:inherit; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:6px 14px; cursor:pointer; }
+  [role=tablist] { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  [role=tab][aria-selected=true] { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .bar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:8px; }
+  pre { margin:0; padding:16px; background:var(--panel); border:1px solid var(--line); border-radius:8px; overflow:auto; max-height:70vh; font:13px/1.45 ui-monospace, Menlo, monospace; tab-size:4; }
+  footer { margin-top:16px; color:var(--muted); font-size:.875rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>TradingView Price Action Indicators</h1>
+  <p>Pick a script, copy it, then in TradingView's Pine Editor delete everything, paste, and click "Add to chart".</p>
+
+  <div role="tablist" aria-label="Indicators">
+    <button role="tab" aria-selected="true" aria-controls="panel" data-file="price_action_toolkit.pine">Price Action Toolkit</button>
+    <button role="tab" aria-selected="false" aria-controls="panel" data-file="easy_trend_signals.pine">Easy Trend Signals</button>
+    <button role="tab" aria-selected="false" aria-controls="panel" data-file="swing_patterns.pine">Swing Patterns</button>
+  </div>
+
+  <div id="panel" role="tabpanel">
+    <div class="bar">
+      <a id="guide" href="#">Guide</a>
+      <button id="copy" type="button" disabled>Copy code</button>
+    </div>
+    <pre><code id="code">Loading…</code></pre>
+  </div>
+
+  <footer>
+    Educational tools, not financial advice.
+    <a href="https://github.com/Lukas124214/tradingview-price-action-indicators">View on GitHub</a>
+  </footer>
+</main>
+<script>
+  const repo = 'Lukas124214/tradingview-price-action-indicators';
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  const code = document.getElementById('code');
+  const copy = document.getElementById('copy');
+  const guide = document.getElementById('guide');
+  let current = '';
+
+  async function show(tab) {
+    const file = tab.dataset.file;
+    current = file;
+    tabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+    guide.href = `https://github.com/${repo}/blob/main/docs/${file.replace('.pine', '.md')}`;
+    copy.disabled = true;
+    copy.textContent = 'Copy code';
+    code.textContent = 'Loading…';
+    let text, ok = false;
+    try {
+      const res = await fetch(`https://raw.githubusercontent.com/${repo}/main/indicators/${file}`);
+      ok = res.ok;
+      text = ok ? await res.text() : `Could not load the code (HTTP ${res.status}).`;
+    } catch {
+      text = 'Could not load the code. Check your connection or use the GitHub link below.';
+    }
+    if (current !== file) return;   // another tab was clicked while loading
+    code.textContent = text;
+    copy.disabled = !ok;
+  }
+
+  tabs.forEach(t => t.addEventListener('click', () => show(t)));
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      copy.textContent = 'Copied';
+    } catch {
+      copy.textContent = 'Select the code and copy';
+    }
+  });
+  show(tabs[0]);
+</script>
+</body>
+</html>
