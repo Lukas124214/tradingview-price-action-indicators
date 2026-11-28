@@ -1,0 +1,36 @@
+name: US market summary
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/us-summary.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: us-summary
+
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Write new summaries
+        run: python3 -I tools/summarise.py
+      - name: Rebuild the page
+        run: python3 -I tools/build_page.py
+      - name: Publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add summaries summaries.html
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+          else
+            git commit -m "Add US market summary"
+            git push origin HEAD:main HEAD:gh-pages
+          fi
