@@ -1,6 +1,6 @@
 # TradingView Price Action Indicators
 
-Three Pine Script v5 indicators for reading price action on TradingView: a full price action toolkit, a simplified trend-following signal tool for beginners, and a classic chart pattern detector. All three draw directly on the price chart and can send alerts. They are indicators, not strategies: they do not place orders and have not been backtested as trading systems.
+Seven Pine Script v5 indicators for TradingView. Three read price action: a full price action toolkit, a simplified trend-following signal tool for beginners, and a classic chart pattern detector. Four core tools add trend levels, momentum, volume and position sizing. They are indicators, not strategies: they do not place orders and have not been backtested as trading systems.
 
 **Copy the code from the website:** https://lukas124214.github.io/tradingview-price-action-indicators/
 
@@ -11,6 +11,17 @@ Three Pine Script v5 indicators for reading price action on TradingView: a full 
 | [Price Action Toolkit](indicators/price_action_toolkit.pine) | Swings, BOS/CHoCH, S/R levels, candlestick patterns, fair value gaps, and BUY/SELL signals with SL and TP1–TP3 | [Guide](docs/price_action_toolkit.md) |
 | [Easy Trend Signals](indicators/easy_trend_signals.pine) | Beginner-friendly BUY/SELL when Supertrend, 200 EMA and RSI agree, with TP1/TP2 | [Guide](docs/easy_trend_signals.md) |
 | [Swing Patterns](indicators/swing_patterns.pine) | Double tops/bottoms, head & shoulders and triangles, with breakout confirmation and targets | [Guide](docs/swing_patterns.md) |
+
+### Core tools
+
+| Indicator | What it does | Guide |
+|---|---|---|
+| [Trend & Levels](indicators/trend_levels.pine) | EMA 20/50/200, VWAP, Bollinger Bands, previous day levels | [Guide](docs/trend_levels.md) |
+| [Momentum Panel](indicators/momentum_panel.pine) | RSI or MACD in a separate pane | [Guide](docs/momentum_panel.md) |
+| [Volume & Volatility](indicators/volume_volatility.pine) | Volume spikes, relative volume and ATR | [Guide](docs/volume_volatility.md) |
+| [Position Size Calculator](indicators/position_size_calculator.pine) | Size from your own risk, entry and stop | [Guide](docs/position_size_calculator.md) |
+
+The four core tools use named alert conditions (the calculator has none). TradingView's free Basic plan allows 2 indicators on a chart.
 
 ## How to install in TradingView
 
@@ -50,6 +61,7 @@ These are **educational tools, not financial advice**. Signals, stop losses and 
 
 ### Unreleased
 
+- Added four core tools: Trend & Levels, Momentum Panel, Volume & Volatility and Position Size Calculator.
 - Added a US market summaries page to the website, updated automatically each weekday.
 
 ### v1.1.0
