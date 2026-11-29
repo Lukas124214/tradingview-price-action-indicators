@@ -48,9 +48,14 @@ These are **educational tools, not financial advice**. Signals, stop losses and 
 
 ## Changelog
 
+### Unreleased
+
+- Added a US market summaries page to the website, updated automatically each weekday.
+
 ### v1.1.0
 
 - Added a panel position setting to all three indicators. Defaults differ so panels no longer overlap: Price Action Toolkit bottom left, Easy Trend Signals top right, Swing Patterns bottom right.
+- Redesigned the website: a home page and a page with all three scripts and Copy code buttons.
 
 ### v1.0.0
 
